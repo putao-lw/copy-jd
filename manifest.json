@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "招聘网站职位描述复制",
+  "version": "1.0.0",
+  "description": "在主流招聘网站岗位详情页中，一键复制岗位名称、公司名称和岗位描述",
+  "permissions": [
+    "clipboardWrite",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.zhipin.com/*",
+    "https://jobs.51job.com/*",
+    "https://www.liepin.com/*",
+    "https://www.shixiseng.com/*",
+    "https://www.zhaopin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.zhipin.com/*",
+        "https://jobs.51job.com/*",
+        "https://www.liepin.com/*",
+        "https://www.shixiseng.com/*",
+        "https://www.zhaopin.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
